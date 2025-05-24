@@ -85,7 +85,7 @@ You can grab data from a connected node as well and get its inputs, data, class_
 
 For instance, here's an example grabbing all the enabled lora inputs from a connected Power Lora Loader, and outputting the data as a `<lora:...>` notation used in prompting:
 
-![Screenshot 2025-05-24 185852](https://github.com/user-attachments/assets/4e65b88f-3748-4f9c-b7b1-880da1ae7681)
+![Screenshot 2025-05-24 191119](https://github.com/user-attachments/assets/e60b97cb-57df-404a-a486-23ba1d4004c5)
 
 And here's one using the special `triggers()` function, which looks up the trigger words in the enabled loras.
 
