@@ -2,11 +2,18 @@ The Power Puter is an incredibly powerful, advanced node that allows you to eval
 
 It was originally created to coalesce several other individual nodes across various node packs to allow for string concatenation or simple math expressions and morphed into a full blown 'puter capable of lookups, comparison, decision trees, formatting, list comprehension, and more.
 
-## Basic concepts
+## Concepts & Notes
 
-### Dynamic output type
+### Dynamic output type(s)
 
-The Power Puter node consists of a `output` combo to choose the output type. When changed, this sets the output of the given Power Puter node _in the workflow_ to more easily connect to other nodes of that type. You can choose between `STRING`, `INT`, `FLOAT` or `BOOL`. Setting it to these types will coerce the output to this type. Additionally, you can select a wildcard/any type of `*` which should allow it to be connected to anything and it will return the type exactly as specified in your `code`; whether one of the above primitive types, or forwarding an input value, etc.
+The Power Puter node consists of an fancy `outputs` widget to choose the number of outputs and their type. Each output can be `STRING`, `INT`, `FLOAT` or `BOOL` _in the workflow_ to more easily connect to other nodes of that type and each of these types will coerce the corresponding value from the code input to this type _(or raise an error if incompatible)._ Additionally, you can select a wildcard/any type of `*` which should allow it to be connected to anything and it will return the type exactly as specified in your `code`; whether one of the above primitive types, or forwarding an input value, etc.
+
+### Multiple Outputs
+
+The _fancy_ part of the outputs widget is adding/selecting more than one output. If adding more than one output, then the value from the code input _must_ be `tuple` where each item corresponds to the output. For instance, outputs `STRING, INT, FLOAT` should have a return type like: `return ('foo', 3, 4.2)`.
+
+Note: If only one output is selected, then the output value will be the return type as-is, even if it's a tuple.
+
 
 ### The `code` box
 
@@ -14,6 +21,7 @@ The Power Puter node's code box allows you to write python-_like_ code to be eva
 * The return value will be the last returned value of the code block, or from an explicit `return` statement.
 * The code box allows for only explicit types to be instantiated and "naked" calls to be made.
 * Once an instance is available, most attributes and calls are available to be made off it.
+* If there are multiple outputs, the return value must be a tuple where each item corresponds to the output.
 
 ### Inputs
 
@@ -41,6 +49,8 @@ There's a controlled list of functions available for your code that forward to b
 | `float` | `float` | ✅ | Returns a float cast from the input. |
 | `str` | `str` | ✅ | Returns a string cast from the input. |
 | `bool` | `bool` | ✅ | Returns a boolean cast from the input. |
+| `list` | `list` | ✅ | Returns a list cast from the input. |
+| `tuple` | `tuple` | ✅ | Returns a tuple cast from the input. |
 | `print` | `print` | ✅ | Prints the input to the terminal. |
 | `input_node` | _none_ | ✅ | Returns the node data (`dict`) for a connected node as found in the current prompt data. <br>Input is the input name, such as `'a'` or `'b'` etc. |
 | `node` | _none_ | ❌ | Returns a the node data (`dict`) found in the current prompt data. <br>Input can be a node id (`int`) a node title (`str`) or a regular expression object to match against a node title (use `re(r'^My Title.*')` |
@@ -65,19 +75,24 @@ You'll notice emoji's above in a "Cachable" column. Using a method marked with �
 ## Simple usage
 
 A the core, the Power Puter can evaluate simple math expressions, or concatenate strings.
+![Screenshot 2025-06-05 231520](https://github.com/user-attachments/assets/a51b8938-25a6-4b97-ae19-d73f37ce31bc)
 
-![Screenshot 2025-05-24 181444](https://github.com/user-attachments/assets/282e8920-181f-4b35-b281-e74421b1d895)
-
-![Screenshot 2025-05-24 181637](https://github.com/user-attachments/assets/010f0195-0454-4d90-97af-2e54405e3a40)
+![Screenshot 2025-06-05 231601](https://github.com/user-attachments/assets/938f0519-6934-44a7-af83-2d3760200f7a)
 
 You can also use f-string for formatted string:
-![Screenshot 2025-05-24 181715](https://github.com/user-attachments/assets/f312c42b-e970-4f35-bb9a-0a39c6d54f6d)
+![Screenshot 2025-06-05 231628](https://github.com/user-attachments/assets/d2a578c7-1990-4587-b721-3875d937f036)
+
 
 ## Intermediate Usage
 
 You can also handle complex types. For instance, you _could_ use this to return the width or height of an image _(though, there are dedicated nodes for that as well)_:
 
-![Screenshot 2025-05-24 183411](https://github.com/user-attachments/assets/490959a3-4d9c-448d-a2d2-fbc724c886fd)
+![Screenshot 2025-06-05 231842](https://github.com/user-attachments/assets/1f2cea0c-e159-4460-806a-bc0dea10eb6c)
+
+You can even re-create (and enhance) "Get Image Size" nodes, etc with **multiple outputs**:
+
+![Screenshot 2025-06-05 232223](https://github.com/user-attachments/assets/0f59fd71-514c-454a-9587-9d93141ad262)
+
 
 ## Advanced Usage
 
@@ -85,11 +100,13 @@ You can grab data from a connected node as well and get its inputs, data, class_
 
 For instance, here's an example grabbing all the enabled lora inputs from a connected Power Lora Loader, and outputting the data as a `<lora:...>` notation used in prompting:
 
-![Screenshot 2025-05-24 191119](https://github.com/user-attachments/assets/e60b97cb-57df-404a-a486-23ba1d4004c5)
+![Screenshot 2025-06-05 233252](https://github.com/user-attachments/assets/ae9207b4-92db-4263-8296-9df699babe8d)
+
 
 And here's one using the special `triggers()` function, which looks up the trigger words in the enabled loras.
 
-![Screenshot 2025-05-24 190357](https://github.com/user-attachments/assets/8a5320dc-f576-4f9e-ae65-18d204bf2c0e)
+![Screenshot 2025-06-05 233413](https://github.com/user-attachments/assets/0096898d-1558-4d94-92e0-efe608a3deac)
+
 
 ## And more
 
