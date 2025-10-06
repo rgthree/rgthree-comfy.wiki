@@ -52,9 +52,11 @@ There's a controlled list of functions available for your code that forward to b
 | `list` | `list` | ✅ | Returns a list cast from the input. |
 | `tuple` | `tuple` | ✅ | Returns a tuple cast from the input. |
 | `print` | `print` | ✅ | Prints the input to the terminal. |
+| `purge_vram` | _none_ | ✅ | Calls `gc.collect()`, `torch.cuda.empty_cache()` _(when cuda is available)_, `torch.cuda.ipc_collect()` _(when cuda is available)_, and when the `purge_models` is not `False` calls `comfy.model_management.unload_all_models()` and `comfy.model_management.soft_empty_cache()`.  |
 | `input_node` | _none_ | ✅ | Returns the node data (`dict`) for a connected node as found in the current prompt data. <br>Input is the input name, such as `'a'` or `'b'` etc. |
 | `node` | _none_ | ❌ | Returns a the node data (`dict`) found in the current prompt data. <br>Input can be a node id (`int`) a node title (`str`) or a regular expression object to match against a node title (use `re(r'^My Title.*')` |
 | `nodes` | _none_ | ❌ | Returns a list of node data (`dict`) of nodes found in the current prompt data. <br>Input can be a node id (`int`) a node title (`str`) or a regular expression object to match against a node title (use `re(r'^My Title.*')` |
+| `batch` | _none_ | ✅ | Creates a single batched IMAGE or LATENT from args. Can be called with many args so long as all are IMAGE or LATENT. |
 
 #### For Power Lora Loader
 
